@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repaso de Español</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one calm column. Home = status + section picker; session = one card at a time; sheet = the whole bank as a reference. */
+:root{
+  --bg:#e8eee5;
+  --surface:#ffffff; --tint:#f1f4ec; --chip:#eef1ea; --right-bg:#d9eedd; --seg-right:#cfe8d5; --hover:#f7faf6; --again:#e0b8b4; --btnhover:#b9c7b8; --optHover:#9fb8a4; --onprimary:#ffffff; --green-hover:#18492d; --accent-text:#1e5a38; --focus:#7bb08e;
+  --card:#fbfaf5;
+  --ink:#1d2822;
+  --muted:#5b6a60;
+  --line:#d3dccf;
+  --green:#1e5a38;
+  --green-soft:#dcebdf;
+  --good:#2c7a4b;
+  --warn:#9a5f0e;
+  --warn-soft:#f6ead2;
+  --bad:#a63d36;
+  --bad-soft:#f4dedb;
+  --hl:#fff0a0;
+  --display:'Literata',Georgia,'Times New Roman',serif;
+  --body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --shadow:0 1px 2px rgba(30,60,40,.06),0 6px 18px rgba(30,60,40,.07);
+  --radius:14px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121915; --card:#1a231e; --ink:#e7eee8; --muted:#9aaa9f; --line:#2e3b33;
+    --green:#2f7a4d; --green-soft:#223a2b; --good:#6fc28a; --bad:#e58f87; --bad-soft:#3b2422; --warn:#e0b25c; --warn-soft:#3a3120; --hl:#5b5222;
+    --surface:#222d26; --tint:#212c25; --chip:#26322b; --right-bg:#1f4630; --seg-right:#25513a; --hover:#27342c; --again:#6a3d39; --btnhover:#4a5b50; --optHover:#4d6a57; --onprimary:#ffffff; --green-hover:#3a8c59; --accent-text:#8fd0a5; --focus:#6fb58a;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35); color-scheme:dark;}}
+:root[data-theme="dark"]{--bg:#121915; --card:#1a231e; --ink:#e7eee8; --muted:#9aaa9f; --line:#2e3b33;
+    --green:#2f7a4d; --green-soft:#223a2b; --good:#6fc28a; --bad:#e58f87; --bad-soft:#3b2422; --warn:#e0b25c; --warn-soft:#3a3120; --hl:#5b5222;
+    --surface:#222d26; --tint:#212c25; --chip:#26322b; --right-bg:#1f4630; --seg-right:#25513a; --hover:#27342c; --again:#6a3d39; --btnhover:#4a5b50; --optHover:#4d6a57; --onprimary:#ffffff; --green-hover:#3a8c59; --accent-text:#8fd0a5; --focus:#6fb58a;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35); color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.25;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:780px;margin:0 auto;padding:0 18px}
+.top{padding:22px 0 8px}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.top h1{font-size:1.45rem}
+.top h1 small{display:block;font-family:var(--body);font-weight:400;font-size:.82rem;color:var(--muted);margin-top:2px}
+nav{display:flex;gap:4px;background:rgba(255,255,255,.55);border:1px solid var(--line);padding:4px;border-radius:999px}
+nav button{border:0;background:transparent;padding:7px 14px;border-radius:999px;cursor:pointer;color:var(--muted);font-weight:500;font-size:.92rem}
+nav button[aria-current="page"]{background:var(--green);color:#fff}
+main{padding-bottom:64px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-top:16px}
+.card h2{font-size:1.15rem;margin-bottom:4px}
+.sub{color:var(--muted);font-size:.92rem;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.tile{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+.tile b{display:block;font-family:var(--display);font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile span{color:var(--muted);font-size:.86rem}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 16px;cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--btnhover)}
+.btn.primary{background:var(--green);border-color:var(--green);color:var(--onprimary)}
+.btn.primary:hover{background:var(--green-hover)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.small{padding:6px 11px;font-size:.88rem}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.secs{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.sec{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+.sec[aria-pressed="false"]{opacity:.55}
+.sec .box{width:20px;height:20px;border-radius:6px;border:2px solid var(--green);margin-top:2px;display:grid;place-items:center;color:#fff;font-size:.8rem}
+.sec[aria-pressed="true"] .box{background:var(--green)}
+.sec .t{font-weight:600}
+.sec .s{color:var(--muted);font-size:.86rem}
+.bar{display:flex;height:7px;border-radius:99px;overflow:hidden;background:var(--line);margin-top:8px}
+.bar i{display:block;height:100%}
+.bar .l{background:var(--green)}
+.bar .m{background:#8fbf9d}
+.legend{color:var(--muted);font-size:.8rem;margin-top:4px;font-variant-numeric:tabular-nums}
+.sbar{display:flex;align-items:center;gap:12px;margin-top:16px}
+.prog{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--green);transition:width .25s}
+.sbar{justify-content:space-between}.sbar .n{font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.tag{font-size:.78rem;font-weight:600;color:var(--accent-text);background:var(--green-soft);padding:3px 10px;border-radius:99px}
+.tag.fmt{color:var(--muted);background:var(--chip);font-weight:500}
+.tag.warn{color:var(--warn);background:var(--warn-soft);font-weight:500}
+.passage{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:2px 14px;margin:0 0 14px}
+.passage summary{cursor:pointer;font-weight:600;font-size:.9rem;padding:10px 0;color:var(--muted)}
+.passage p{margin:0 0 .8em;font-size:.97rem;max-width:68ch}
+mark.sent{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
+.ctx{margin:0 0 12px;padding:10px 14px;border-left:3px solid var(--green);background:var(--tint);border-radius:0 8px 8px 0;max-width:68ch}
+.stem{font-weight:500;margin:0 0 14px;max-width:68ch}
+.hint{color:var(--muted);font-size:.86rem;margin:0 0 10px}
+u{text-decoration-thickness:2px;text-underline-offset:3px}
+.blank{display:inline-block;width:3.4em;border-bottom:2px solid var(--ink);margin:0 .2em;transform:translateY(.1em)}
+.sent-err{font-family:var(--display);font-size:1.12rem;line-height:2.5;margin:0 0 12px;max-width:68ch}
+.seg{border:0;background:transparent;padding:0 1px;margin:0;cursor:pointer;font:inherit;color:inherit;position:relative;display:inline;border-bottom:2px solid var(--ink);border-radius:2px 2px 0 0}
+.seg .lt{position:absolute;left:50%;transform:translateX(-50%);bottom:-1.35em;font-family:var(--body);font-size:.68rem;font-weight:600;color:var(--muted);line-height:1}
+.seg:hover:not([aria-disabled="true"]){background:var(--green-soft)}
+.seg[aria-disabled="true"]{cursor:default;color:inherit;opacity:1}
+.seg.right{background:var(--seg-right);border-bottom-color:var(--good)}
+.seg.wrong{background:var(--bad-soft);border-bottom-color:var(--bad)}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:28px 1fr;gap:10px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:11px 13px;cursor:pointer}
+.opt:hover:not([aria-disabled="true"]){border-color:var(--optHover);background:var(--hover)}
+.opt .L{font-weight:600;color:var(--accent-text)}
+.opt[aria-disabled="true"]{cursor:default;color:inherit;opacity:1}
+.opt.right{background:var(--right-bg);border-color:var(--good)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt.dim{opacity:.62}
+.opt.key .tx{background:linear-gradient(transparent 12%,var(--hl) 12%);}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--tint);border:1px solid var(--line)}
+.fb .v{font-weight:600;margin:0 0 4px}
+.fb .v.ok{color:var(--good)}
+.fb .v.no{color:var(--bad)}
+.fb p{margin:0;max-width:68ch}
+.fb .note{margin-top:8px;color:var(--warn);font-size:.92rem}
+.grades{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.grades .btn{flex:1;min-width:84px;text-align:center;padding:10px 8px}
+.grades .btn small{display:block;color:var(--muted);font-weight:400;font-size:.74rem}
+.grades .btn.again{border-color:var(--again)}
+.grades .btn.good{background:var(--green);color:var(--onprimary);border-color:var(--green)}
+.grades .btn.good small{color:#d6e9db}
+.kbd{color:var(--muted);font-size:.78rem;margin-top:10px}
+.done h2{font-size:1.4rem}
+.stat{display:flex;gap:24px;flex-wrap:wrap;margin:14px 0}
+.stat b{font-family:var(--display);font-size:1.6rem;display:block}
+.stat span{color:var(--muted);font-size:.86rem}
+.field{display:grid;gap:6px;margin-top:16px}
+.field label,.field .lab{font-weight:600;font-size:.92rem}
+.field select,.field input[type=number],.field input[type=date]{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;max-width:320px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:16px}
+.check input{margin-top:5px;width:18px;height:18px;accent-color:var(--green)}
+.search{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;margin-top:14px}
+.shsec{margin-top:22px}
+.shsec h2{font-size:1.1rem;margin-bottom:8px}
+details.q{background:var(--card);border-radius:12px;box-shadow:var(--shadow);margin-top:10px;padding:0 16px}
+details.q>summary{cursor:pointer;padding:13px 0;display:flex;gap:10px;align-items:baseline;list-style:none}
+details.q>summary::-webkit-details-marker{display:none}
+details.q>summary .tag{flex:none}
+details.q>summary .pv{color:var(--ink);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+details.q .body{padding:2px 0 16px}
+.empty{color:var(--muted);text-align:center;padding:26px 10px}
+.status{color:var(--muted);font-size:.86rem;margin-top:18px}
+@media (max-width:520px){
+  .tiles{gap:8px}.tile{padding:12px}.tile b{font-size:1.6rem}
+  .card{padding:16px}
+  .sent-err{font-size:1.02rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Repaso de español<small>Práctica de la PAA con repetición espaciada</small></h1>
+    <button type="button" class="btn small" id="theme" data-act="theme"></button>
+  </div>
+</header>
+<main class="wrap" id="app" aria-live="polite"></main>
+
+<script>
+/* ------------------------------------------------------------------ DATA */
+var PASSAGES = {
+  neutrinos: {
+    title: "Lectura para las preguntas 27 a 30",
+    text: "En el tiempo que usted invertirá en leer este reportaje, más de un millón de neutrinos —un tipo de partícula elemental sin carga eléctrica y sin masa— atravesarán cada centímetro de su cuerpo, se adentrarán en la corteza terrestre, la cruzarán incandescentes, emergerán en algún lugar de las antípodas y flecharán a un buen número de australianos. A no ser que choquen contra un núcleo atómico —por cierto muy difícil—, estas partículas fantasmales proseguirán indiferentes su trayectoria cósmica a la velocidad de la luz.\n\nPese a su naturaleza esquiva, los neutrinos son, sin lugar a dudas, las partículas elementales más importantes y abundantes del universo, junto a los fotones. Debido a que nacen en el corazón del Sol, así como tras la muerte violenta de las estrellas, estas partículas para las que la materia es casi transparente, portan información de primera mano acerca de los secretos íntimos de las estrellas. Además, son testigos de excepción de los primeros instantes del cosmos, pues una centésima de segundo después del Big Bang, la materia primigenia constaba esencialmente de electrones y neutrinos, así como de sus respectivas antipartículas, los positrones y los antineutrinos.\n\nProducidos en cantidades ingentes, los neutrinos también podrían constituir la mayor parte de la materia cósmica y, por tanto, la fuerza dominante en el universo. Esto sería verdad si tuvieran masa, pero, hasta la fecha, ningún científico ha sido capaz de poner en una balanza a este viajero etéreo del espacio.\n\nDesde que hace una década el premio Nobel Frederick Reines observó por primera vez un neutrino, esta partícula ha estado cada vez más presente en las investigaciones. Los físicos han llegado incluso a fabricar, en los grandes aceleradores de partículas, haces de neutrinos para estudiar sus propiedades y desenmascarar las tres formas en las que se pueden presentar: los electrónicos, los muónicos y los tauiónicos."
+  },
+  cantar: {
+    title: "Borrador para las preguntas 23 a 30",
+    text: "(1) Cantar me ha ayudado mucho en la vida - - - - me levanta el ánimo, me quita preocupaciones y alivia el estrés. (2) Cantar me renueva de energía. (3) Cantar en un coro tiene algo trascendente. (4) Incluso es más fácil hacer campaña por la protección del ambiente. (5) Ahora, para mí es fundamental participar en un coro. (6) Elevar la voz en armonía y contrapunto con otros cantantes apasionados y bajo la batuta de un magnífico director, es una de las experiencias más satisfactorias de mi vida. (7) Todos los lunes, por la noche ensayamos. (8) No me perdería la noche del lunes por nada del mundo. (9) Durante tres horas mi mente queda libre de preocupaciones - - - - se concentra por completo en la música.\n\n(10) Nuestros ensayos semanales encuentran su punto culminante en las presentaciones que ofrecemos una vez cada tres meses. (11) Casi siempre interpretamos - - - - acompañados por una orquesta - - - - alguna obra coral. (12) Es una experiencia que siempre eleva mis endorfinas por las nubes. (13) Me transformo en música y me __uno__ con todos los sonidos, en una espléndida sensación dentro del clímax musical. (14) Tanto los niños como los adolescentes, adultos y ancianos están descubriendo la alegría y la satisfacción de cantar en coros y sus beneficios para la salud. (15) Muchos coros certifican que la experiencia tiene estos efectos: desde su fomento del trabajo en equipo y extraordinaria __camaradería__, hasta su capacidad para disminuir el cansancio."
+  },
+  gardner: {
+    title: "Lectura para las preguntas 31 y 32",
+    text: "El psicólogo Howard Gardner es quien mejor ha determinado una teoría reciente sobre cómo, cuándo y dónde se produce el desarrollo de la inteligencia humana. Sorprendería sobremanera a todas aquellas personas músicos y no músicos, la influencia que tiene la música de manifestar su naturaleza en el desarrollo de las inteligencias múltiples. Una primera inteligencia lingüística que consiste en la capacidad de procesar palabras, una segunda inteligencia lógico-matemática, aquella herramienta que sirve para calcular, medir y efectuar operaciones de índole matemático-racional. La tercera sería la espacial, aquella que consiste en la capacidad de asumir las distintas dimensiones. En cuarto lugar, la inteligencia corporal cinestésica, manipulación de objetos y estructuras. En quinto, sexto y séptimo lugar las inteligencias interpersonal, intrapersonal y naturalista, que corresponden a la empatía con los demás, la capacidad de una persona de tener una idea propia y precisa de quién es y la capacidad para observar los modelos de la Naturaleza, respectivamente. Y, para terminar, la inteligencia musical, aquel tipo de inteligencia que sirve para expresar equilibrio y belleza sonora. Pocas veces los músicos hemos compartido semejante protagonismo existencial."
+  },
+  circo: {
+    title: "Borrador para la pregunta 37",
+    text: "(1) Cuando ya todo el público está sentado, el lugar se oscurece y un hombre anuncia el comienzo del circo. (2) Los focos de luz se concentran en dos aberturas del tamaño de garajes en una esquina, y un desfile de animales, acróbatas y payasos le da la vuelta a las tres pistas. (3) Hay elefantes y tigres en jaulas (4) Caballos que parecen miniaturas. (5) Camellos con bridas doradas.\n\n(6) Aparecen payasos que corren de arriba a abajo por los pasillos, haciéndoles muecas a los niños. (7) Cerca de mi casa vive un payaso. (8) Un payaso se le sienta en la falda a una señora. (9) Otro besa a un hombre. (10) Y un tercero le da un pañuelo a un nene, y cuando sigue caminando, le salen del bolsillo más de cien pañuelos amarrados al primero."
+  }
+};
+
+/* src: key = highlighted in the photo; hand = from the handwritten note; pick = no answer marked, Claude's pick (conf: likely | less) */
+var CARDS = [
+ /* ---- Lectura: neutrinos ---- */
+ {id:"lec27",sec:"lectura",label:"Lectura · 27",passage:"neutrinos",stem:"En la frase “producidos en cantidades __ingentes__” (línea 24), la palabra subrayada significa",
+  opts:["inmensas.","insolubles.","inquietas.","indigentes.","intactas."],ans:0,src:"key",
+  why:"“Ingente” significa enorme, muy grande. “Cantidades ingentes” = cantidades inmensas."},
+ {id:"lec28",sec:"lectura",label:"Lectura · 28",passage:"neutrinos",stem:"Los neutrinos se originan en el",
+  opts:["espacio etéreo.","núcleo de la Tierra.","cuerpo humano.","núcleo atómico.","corazón del Sol."],ans:4,src:"key",
+  why:"El texto dice que nacen “en el corazón del Sol” y tras la muerte violenta de las estrellas."},
+ {id:"lec29",sec:"lectura",label:"Lectura · 29",passage:"neutrinos",stem:"Según la lectura, los neutrinos son",
+  opts:["partículas fantasmales que chocan con un núcleo atómico.","las partículas más importantes y abundantes del universo.","la materia primigenia generada por el “Big Bang”.","partículas elementales que no tienen carga eléctrica ni masa.","células generadas en las antípodas."],ans:3,src:"key",
+  why:"Es la definición del primer párrafo: “partícula elemental sin carga eléctrica y sin masa”."},
+ {id:"lec30",sec:"lectura",label:"Lectura · 30",passage:"neutrinos",stem:"¿Cuál es la idea central de la lectura?",
+  opts:["Los neutrinos son el descubrimiento más importante después del “Big Bang”.","Los aceleradores de partículas hicieron posible el descubrimiento y pesaje de los neutrinos.","Los neutrinos aportan información acerca del origen del cosmos.","Los neutrinos representan la fuerza dominante en el universo.","Los neutrinos dirigen la trayectoria cósmica a la velocidad de la luz."],ans:3,src:"key",
+  why:"Es la que marcaste en tu foto: el último punto del texto es que los neutrinos podrían ser la fuerza dominante del universo.",
+  note:"Ojo: el texto dice “podrían” y “esto sería verdad si tuvieran masa”, y la opción “Los neutrinos aportan información acerca del origen del cosmos” también encaja con la lectura. Vale la pena confirmar esta con tu maestro o maestra."},
+
+ /* ---- Parte V: spot the error ---- */
+ {id:"err1",sec:"errores",kind:"err",label:"Parte V · 1",num:1,sent:"El {A|discípulo} Herman Von Helmholtz {B|aprobó} que su maestro {C|estaba} {D|equivocado}. {E|NO HAY ERROR.}",ans:1,src:"key",
+  why:"“Aprobó” → “probó”. Aprobar es dar por bueno; aquí se quiere decir “demostró que su maestro estaba equivocado”."},
+ {id:"err2",sec:"errores",kind:"err",label:"Parte V · 2",num:2,sent:"{A|A} esta divinidad se le representó como {B|a} una mujer ataviada {C|con} una piel {D|de} leopardo. {E|NO HAY ERROR.}",ans:1,src:"key",
+  why:"Sobra la “a”: “se le representó como una mujer ataviada con una piel de leopardo”."},
+ {id:"err3",sec:"errores",kind:"err",label:"Parte V · 3",num:3,sent:"Las {A|mujeres} de nuestra {B|era} han {C|heredado} todas sus virtudes. Sesha {D|era} la diosa de la escritura y la historia. {E|NO HAY ERROR.}",ans:4,src:"key",
+  why:"Todo está bien: “las mujeres… han heredado” y “Sesha era la diosa”."},
+ {id:"err4",sec:"errores",kind:"err",label:"Parte V · 4",num:4,sent:"La {A|escritura} es un {B|gran} invento de {C|orden} {D|superior}. {E|NO HAY ERROR.}",ans:4,src:"key",
+  why:"No hay error: “un gran invento de orden superior”."},
+ {id:"err5",sec:"errores",kind:"err",label:"Parte V · 5",num:5,sent:"De acuerdo {A|con} expertos, la temperatura de la {B|Tierra} {C|han} aumentado {D|algunos} grados centígrados en el último siglo. {E|NO HAY ERROR.}",ans:2,src:"key",
+  why:"“Han” → “ha”. El sujeto es “la temperatura” (singular): “la temperatura de la Tierra ha aumentado”."},
+ {id:"err6",sec:"errores",kind:"err",label:"Parte V · 6",num:6,sent:"{A|Del} antiguo Egipto, {B|toda} forma {C|de} notación estuvo custodiada {D|por} la diosa Seshat. {E|NO HAY ERROR.}",ans:0,src:"key",
+  why:"“Del antiguo Egipto” → “En el antiguo Egipto”. Se habla de dónde y cuándo ocurría, no de procedencia."},
+ {id:"err7",sec:"errores",kind:"err",label:"Parte V · 7",num:7,sent:"{A|Caer} en el olvido {B|es} una gran {C|desventura} para muchos {D|hombres}. {E|NO HAY ERROR.}",ans:4,src:"key",
+  why:"No hay error."},
+ {id:"err8",sec:"errores",kind:"err",label:"Parte V · 8",num:8,sent:"{A|Usábanlo} {B|como} papel los tallos de las {C|plantas} que {D|crecían} en el jardín. {E|NO HAY ERROR.}",ans:0,src:"key",
+  why:"“Usábanlo” → “Lo usaban”. El pronombre solo se pega al verbo con infinitivo, gerundio o imperativo, no con un verbo conjugado."},
+ {id:"err9",sec:"errores",kind:"err",label:"Parte V · 9",num:9,sent:"La escuela {A|donde} yo {B|estudié} la demolieron {C|hace} {D|poco}. {E|NO HAY ERROR.}",ans:4,src:"key",
+  why:"No hay error: “la escuela donde yo estudié la demolieron hace poco”."},
+ {id:"err10",sec:"errores",kind:"err",label:"Parte V · 10",num:10,sent:"Cuando {A|salíamos} en la noche {B|fui} a las fiestas típicas del pueblo {C|que} duraban {D|toda} la semana. {E|NO HAY ERROR.}",ans:1,src:"key",
+  why:"“Fui” → “iba”. Es una acción repetida en el pasado, igual que “salíamos” y “duraban”: pretérito imperfecto."},
+ {id:"err11",sec:"errores",kind:"err",label:"Parte V · 11",num:11,sent:"{A|En} las oficinas de correo, {B|encontramos} a la persona a {C|que} nos {D|refirieron}. {E|NO HAY ERROR.}",ans:2,src:"key",
+  why:"“A que” → “a quien” (o “a la que”). El antecedente es una persona: “la persona a quien nos refirieron”."},
+
+ /* ---- Parte V: sentence correction ---- */
+ {id:"cor12",sec:"correccion",label:"Parte V · 12",stem:"¿Cuál de las siguientes opciones sustituye MEJOR la oración subrayada?",
+  ctx:"__La bahía de Macapule forma parte del sistema Navachiste, regiones prioritarias para la conservación biótica.__",
+  opts:["La bahía de Macapule forma parte del sistema Navachiste, regiones prioritarias para la conservación biótica.","La bahía de Macapule forma parte del sistema Nacachiste, región prioritaria para la conservación biótica.","Para la conservación biótica, regiones prioritarias será el sistema Navachiste.","Ésta forma parte para la conservación de regiones prioritarias Navachiste.","Regiones prioritarias para la conservación biótica forma parte la bahía de Macapule."],ans:1,src:"key",
+  why:"La opción correcta corrige la concordancia: “sistema… región prioritaria”, singular con singular. Las demás tienen errores de sintaxis o de concordancia.",
+  note:"En tu foto la opción correcta escribe “Nacachiste” y las demás “Navachiste”; parece una errata de impresión."},
+ {id:"cor13",sec:"correccion",label:"Parte V · 13",stem:"¿Cuál de las siguientes opciones mejora el texto subrayado?",
+  ctx:"James Rotemberg, investigador de la Universidad de Carolina del Norte, __estudia el uso de cenotes en aves migratorias.__",
+  opts:["estudia el uso de cenotes en aves migratoras.","estudia el uso de cenotes a las aves migratorias.","estudia el uso de cenotes por las aves migratorias.","estudia el uso de cenotes con aves migratorias.","estudia el uso de cenotes para las aves migratorias."],ans:2,src:"key",
+  why:"Las aves son las que usan los cenotes: “el uso de cenotes por las aves”. Las otras preposiciones cambian el sentido."},
+ {id:"cor14",sec:"correccion",label:"Parte V · 14",stem:"¿Cuál de las siguientes opciones mejora el texto subrayado?",
+  ctx:"La industrialización y la urbanización de los últimos siglos __confirmó consolidando la tendencia a la nuclearización de la familia.__",
+  opts:["confirmó consolidando la tendencia a la nuclearización de la familia.","confirmó la tendencia consolidada a la nuclearización de la familia.","la familia nuclear confirmó la consolidación de la tendencia.","consolidando la nuclearización de la familia confirmarían las tendencias.","confirmó así como consolidó la tendencia a la nuclearización de la familia."],ans:4,src:"key",
+  why:"Marcada en tu foto: pone los dos verbos en paralelo, “confirmó… así como consolidó…”."},
+ {id:"cor15",sec:"correccion",label:"Parte V · 15",
+  ctx:"Las dos estatuas de tamaño natural pueden __ubicarse__ entre los siglos II y IV d.C.",
+  opts:["ubicarse","situarse","excavarse","centrarse","incluirse"],ans:1,src:"key",
+  why:"Marcada en tu foto: “situarse entre los siglos II y IV” es lo que encaja con un periodo de tiempo."},
+ {id:"cor16",sec:"correccion",label:"Parte V · 16",
+  ctx:"La exploración de los cenotes en Yucatán __se hizo en los ochentas.__",
+  opts:["se hizo en los ochentas.","se hizo ochentera.","se hizo en los ochenta.","en los ochentas se hizo.","se hizo en los años ochentas."],ans:2,src:"key",
+  why:"Las décadas se dicen “los ochenta”, sin “s”: “en los ochenta” (o “en los años ochenta”)."},
+ {id:"cor17",sec:"correccion",label:"Parte V · 17",
+  ctx:"Las interrupciones del sueño no se recuerdan al día siguiente, salvo que se __haya prolongado por algo.__",
+  opts:["haya prolongado por algo.","hubiera prolongándose por algún motivo.","hayan prolongado por algún motivo.","hubiera prolongación por algo.","prolongara por algún motivo."],ans:2,src:"key",
+  why:"El sujeto es plural (“las interrupciones”): “salvo que se hayan prolongado por algún motivo”."},
+ {id:"cor18",sec:"correccion",label:"Parte V · 18",stem:"¿Cuál de las siguientes opciones mejora el texto subrayado?",
+  ctx:"__La Secretaría de Turismo en base a diversos estudios señaló__ que la Rivera Maya es más visitada por turistas franceses.",
+  opts:["La Secretaría de Turismo, en base a diversos estudios, señaló...","La Secretaría de Turismo, basándose en diversos estudios indicó...","La Secretaría de Turismo apoyado en la base de diversos estudios, explicó...","La Secretaría de Turismo inclinada en la base de diversos estudios, señaló...","La Secretaría de Turismo fundamentado en la base de diversos estudios..."],ans:1,src:"key",
+  why:"“En base a” es una construcción que se evita; “basándose en” es la forma correcta. Las opciones con “apoyado” y “fundamentado” rompen la concordancia con “Secretaría”."},
+ {id:"cor19",sec:"correccion",label:"Parte V · 19",
+  ctx:"La antigüedad del esqueleto __fue fijada__ tras un primer estudio por especialistas de las universidades de Oxford y de California.",
+  opts:["fue fijada","estuvo fijada","la fijaron","está fijada","sería la fijada"],ans:2,src:"key",
+  why:"Marcada en tu foto: “la antigüedad del esqueleto la fijaron tras un primer estudio…”."},
+ {id:"cor20",sec:"correccion",label:"Parte V · 20",
+  ctx:"__A Ricardo Galindo le felicité__ porque descubrió un nido de águilas en la expedición.",
+  opts:["A Ricardo Galindo le felicité …","Les felicité a Ricardo Galindo …","A Ricardo Galindo felicíteles …","A Ricardo Galindo lo felicité …","A Galindo, Ricardo te felicité …"],ans:3,src:"key",
+  why:"“Felicitar” lleva complemento directo, así que el pronombre es “lo”: “A Ricardo Galindo lo felicité”."},
+ {id:"cor21",sec:"correccion",label:"Parte V · 21",stem:"¿Cuál de las siguientes opciones sustituye MEJOR la parte subrayada?",
+  ctx:"Un largo hueso, muy deteriorado, fue el primero que encontraron los investigadores, __no sabía si era de mamífero o reptil.__",
+  opts:["no sabía si era de mamífero o reptil.","si era de mamífero no sabía o reptil.","si era de mamífero o reptil, no sabían.","no sabían si era de mamífero o reptil.","no era mamífero o reptil, no lo sabían."],ans:3,src:"key",
+  why:"El sujeto de “sabían” son los investigadores (plural): “no sabían si era de mamífero o reptil”."},
+ {id:"cor22",sec:"correccion",label:"Parte V · 22",
+  ctx:"Las ciencias sociales, a pesar de lo que se cree, __hubieran sido__ relativamente recientes en el ámbito científico.",
+  opts:["hubieran sido","fueran","sean","habrán sido","son"],ans:4,src:"key",
+  why:"Es un hecho presente y real, así que va en indicativo: “son”."},
+
+ /* ---- Parte V: draft about singing ---- */
+ {id:"bor23",sec:"borrador",label:"Parte V · 23",passage:"cantar",focus:[13],stem:"Seleccione la MEJOR opción para sustituir la palabra subrayada en la oración 13.",
+  opts:["comparo","deleito","acompaño","impresiono","fusiono"],ans:4,src:"key",
+  why:"“Me transformo en música y me fusiono con todos los sonidos”: la idea es unirse por completo a la música."},
+ {id:"bor24",sec:"borrador",label:"Parte V · 24",passage:"cantar",focus:[11],stem:"Seleccione los signos de puntuación ADECUADOS para llenar los espacios de la oración 11.",
+  opts:["puntos y comas / interpretamos; acompañados por una orquesta;","comas / interpretamos, acompañados por una orquesta,","coma más punto y coma / interpretamos, acompañados por una orquesta;","coma más dos puntos / interpretamos, acompañados por una orquesta:","dos puntos más punto y coma / interpretamos: acompañados por una orquesta;"],ans:1,src:"key",
+  why:"“Acompañados por una orquesta” es un inciso, y un inciso va entre comas: “Casi siempre interpretamos, acompañados por una orquesta, alguna obra coral.”"},
+ {id:"bor25",sec:"borrador",label:"Parte V · 25",passage:"cantar",focus:[9],stem:"Seleccione la opción ADECUADA para llenar el espacio de la oración 9.",
+  opts:["pero","y","también","no obstante","sin embargo"],ans:1,src:"key",
+  why:"Suma dos ideas seguidas: “mi mente queda libre de preocupaciones y se concentra por completo en la música”. Las demás introducen contraste."},
+ {id:"bor26",sec:"borrador",label:"Parte V · 26",passage:"cantar",stem:"Seleccione la oración que NO guarda relación con el texto.",
+  opts:["4","6","8","10","12"],ans:0,src:"key",
+  why:"La oración 4 habla de hacer campaña por la protección del ambiente; todo el texto trata de cantar en un coro."},
+ {id:"bor27",sec:"borrador",label:"Parte V · 27",passage:"cantar",focus:[15],stem:"Seleccione la MEJOR opción para sustituir la palabra subrayada en la oración 15.",
+  opts:["puntualidad","amistad","sinceridad","laboriosidad","NO CAMBIAR"],ans:1,src:"key",
+  why:"“Camaradería” es la relación de amistad y compañerismo entre camaradas."},
+ {id:"bor29",sec:"borrador",label:"Parte V · 29",passage:"cantar",focus:[2,3],stem:"Seleccione la opción que sustituya MEJOR las oraciones 2 y 3 por una más breve.",
+  opts:["Cantar me renueva de energía; porque canto en un coro con algo de trascendente.","Cantar en un coro tiene algo trascendente y me renueva.","Cantar renueva la energía para cantar en un coro con algo de trascendente.","Cantar me renueva de energía y el canto coral tiene algo de trascendente.","NO CAMBIAR"],ans:3,src:"key",
+  why:"Marcada en tu foto: junta las dos ideas, la energía y lo trascendente, en una sola oración sin errores."},
+ {id:"bor30",sec:"borrador",label:"Parte V · 30",passage:"cantar",focus:[1],stem:"Seleccione el signo de puntuación ADECUADO para llenar el espacio de la oración 1.",
+  opts:["coma / vida, me","punto y coma / vida; me","guión / vida – me","diagonal / vida / me","dos puntos / vida: me"],ans:4,src:"key",
+  why:"Los dos puntos introducen la explicación: “Cantar me ha ayudado mucho en la vida: me levanta el ánimo…”."},
+
+ /* ---- Reading and reasoning ---- */
+ {id:"raz31",sec:"razonamiento",label:"Pregunta 31",passage:"gardner",stem:"De la lectura del texto se puede concluir que:",
+  opts:["la inteligencia humana sólo ha sido estudiada recientemente","los distintos tipos de inteligencia se desarrollan en orden cronológico","la musical es una de las múltiples inteligencias","la música contribuye a desarrollar inteligencias múltiples","la inteligencia musical se desarrolla posteriormente a las demás"],ans:2,src:"key",
+  why:"El texto enumera siete inteligencias y cierra con la musical: es una más de las múltiples."},
+ {id:"raz32",sec:"razonamiento",label:"Pregunta 32",passage:"gardner",stem:"El contenido del texto permite fundamentar la siguiente afirmación:",
+  opts:["el autor se congratula de que la aptitud musical se incluya entre las inteligencias","el autor está a favor de la educación musical","Howard Gardner es músico y psicólogo","una persona con una idea clara de sí misma tiene mejores relaciones interpersonales","la música compartida constituye un protagonismo existencial"],ans:0,src:"key",
+  why:"Marcada en tu foto: el autor habla como músico (“los músicos hemos compartido…”) y celebra que la música cuente como inteligencia."},
+ {id:"raz33",sec:"razonamiento",label:"Pregunta 33",
+  ctx:"Algunos mamíferos son animales herbívoros. Ningún animal herbívoro come carne; luego, ______.",
+  opts:["algunos animales mamíferos no comen carne","ningún animal mamífero come carne","algunos animales mamíferos no son herbívoros","todo animal que come carne es mamífero","los animales herbívoros no son mamíferos"],ans:0,src:"key",
+  why:"Algunos mamíferos son herbívoros, y ningún herbívoro come carne; entonces algunos mamíferos no comen carne."},
+ {id:"raz34",sec:"razonamiento",label:"Pregunta 34",stem:"Seleccione el refrán que se aplica a la situación planteada.",
+  ctx:"Un día un hombre gastó todos sus ahorros en comprar cinco billetes de lotería. Regresó a su casa y le dijo a su esposa: “Uno de éstos debe ganar un premio”. Ella, molesta, le contestó:",
+  opts:["El que a hierro mata, a hierro muere","Zapatero a tus zapatos","Tiene un piojo en la cabeza y se siente ganadero","No se puede chiflar y comer pinole","Más vale pájaro en mano que ciento volando"],ans:4,src:"key",
+  why:"Gastó lo seguro (sus ahorros) por algo incierto (un premio): más vale pájaro en mano que ciento volando."},
+ {id:"raz35",sec:"razonamiento",label:"Pregunta 35",stem:"Complete el siguiente razonamiento.",
+  ctx:"Más de un político es miserable. Todo miserable es limitado. Luego, ______.",
+  opts:["algunos limitados son políticos","todo limitado es miserable","algunos políticos son miserables","todo político es miserable","algunos políticos son limitados"],ans:4,src:"key",
+  why:"Algunos políticos son miserables y todo miserable es limitado; entonces algunos políticos son limitados."},
+ {id:"raz36",sec:"razonamiento",label:"Pregunta 36",stem:"¿Qué promueve la UNESCO?",
+  opts:["La paz y el bienestar social","La economía y el capital social","La educación, la ciencia y la cultura","La salud y la educación","La sabiduría y el manejo de información"],ans:2,src:"key",
+  why:"UNESCO = Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura."},
+
+ /* ---- Draft: the circus ---- */
+ {id:"cir37",label:"Pregunta 37",passage:"circo",stem:"Instrucciones: A continuación, encontrará el borrador de un texto que debe mejorar, ordenar, corregir o completar desde el punto de vista de la redacción. Lea detenidamente y conteste los ejercicios.",
+  hint:"Escribe los números de las oraciones en orden y luego revela la respuesta.",answer:"1, 2, 3 & 4, 5, 6, 8, 9, 10",
+  why:"Es la respuesta que escribiste a mano debajo del texto. La oración 7 (“Cerca de mi casa vive un payaso”) queda fuera."},
+
+ /* ---- Vocabulary in context ---- */
+ {id:"voc39",label:"Pregunta 39",ctx:"Su ______ intransigente forzó a los demás a tomar medidas ______ para evitar un percance mayor, después de leer el documento.",
+  opts:["indiscreción .. palitativas","deseo .. meritorias","ambición .. encomiables","actitud .. drásticas","reacción .. severas"],ans:3,
+  why:"Una actitud intransigente obliga a tomar medidas drásticas."},
+ {id:"voc40",label:"Pregunta 40",ctx:"La ______ puede llevar una criatura al extremo de superar sus límites.",
+  opts:["imposibilidad","preocupación","disposición","necesidad","ansiedad"],ans:3,
+  why:"La necesidad es lo que puede empujar a una criatura a superar sus límites."},
+ {id:"voc41",label:"Pregunta 41",ctx:"Visualizar la ______ del mundo actual como una lucha entre dos ______, es superficial.",
+  opts:["ilusión .. verdades","falacia .. realidades","versión .. fases","imagen .. potencias","estructura .. esferas"],ans:4,
+  why:"“La estructura del mundo actual como una lucha entre dos esferas” (de poder o influencia) es lo que la oración llama superficial."},
+ {id:"voc42",label:"Pregunta 42",ctx:"Cada idioma participa de la vida de los otros porque las lenguas se ______ entre sí.",
+  opts:["confunden","influyen","parecen","rechazan","atraen"],ans:1,
+  why:"Participar en la vida de otro idioma es influirse mutuamente."},
+ {id:"voc43",label:"Pregunta 43",ctx:"Con la máscara puesta se ______ al espejo y por fin, ______ un reflejo inteligente.",
+  opts:["acercó .. vio","peinó .. notó","proyectó .. sonrió","miró .. encontró","enfocó .. logró"],ans:3,
+  why:"“Se miró al espejo y por fin, encontró un reflejo inteligente”: mirar y encontrar encajan con espejo y reflejo."}
+];
+
+/* --------------------------------------------------------------- HELPERS */
+var DAY = 864e5, MIN = 6e4;
+var LS_KEY = 'spanishDrill.v1';
+function esc(s){return String(s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
+function mk(s){return esc(s.replace(/_{3,}/g,'\u0001')).replace(/__(.+?)__/g,'<u>$1</u>').replace(/\u0001/g,'<span class="blank"></span>');}
+var LET = ['A','B','C','D','E'];
+
+/* Parse "{A|text}" markup of the error-spotting sentences. */
+function parseErr(src){
+  var parts = src.split(/(\{[A-E]\|[^}]*\})/).filter(Boolean), out = [], texts = [];
+  parts.forEach(function(p){
+    var m = p.match(/^\{([A-E])\|([^}]*)\}$/);
+    if(m){ var i = LET.indexOf(m[1]); texts[i] = m[2]; out.push({i:i,t:m[2]}); }
+    else out.push({t:p});
+  });
+  return {parts:out, texts:texts};
+}
+var BYID = {};
+CARDS.forEach(function(c){
+  BYID[c.id] = c;
+  if(c.kind === 'err'){ var p = parseErr(c.sent); c.parts = p.parts; c.opts = p.texts.map(function(t,i){return i===4 ? 'NO HAY ERROR' : t;}); }
+});
+
+/* ---------------------------------------------------------------- STATE */
+var S = {prog:{}, updated:0};
+var SES = null;      // active endless session
+var LAST = null;     // summary of the last session
+var cloud = {state:'checking'};
+var confirmReset = false;
+
+function adopt(d){ S.prog = d.prog || {}; S.updated = d.updated || 0; }
+function payload(){return {v:2, updated:S.updated, prog:S.prog};}
+function loadLocal(){ try{ var raw = localStorage.getItem(LS_KEY); if(raw) adopt(JSON.parse(raw)); }catch(e){} }
+var cloudDoc = null, writing = false, dirty = false, timer = null;
+function save(){
+  S.updated = Date.now();
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(payload())); }catch(e){}
+  if(cloudDoc){ clearTimeout(timer); timer = setTimeout(flushCloud, 700); }
+}
+async function flushCloud(){
+  if(!cloudDoc) return;
+  if(writing){ dirty = true; return; }
+  writing = true;
+  try{ await cloudDoc.set(payload()); }catch(e){}
+  writing = false;
+  if(dirty){ dirty = false; flushCloud(); }
+}
+async function initCloud(){
+  try{
+    if(typeof claude === 'undefined') return;
+    var got = await Promise.all([claude.use('db'), claude.use('user')]);
+    var db = got[0], user = got[1];
+    if(!db || !user) return;
+    var uid = await user.id();
+    if(!uid) return;
+    cloudDoc = db.doc('data/users/' + uid + '/progress');
+    var snap = await cloudDoc.get();
+    if(snap.exists){
+      var d = snap.data();
+      if((d.updated || 0) > S.updated && !SES){ adopt(d); try{ localStorage.setItem(LS_KEY, JSON.stringify(payload())); }catch(e){} }
+      else if(S.updated > (d.updated || 0)) flushCloud();
+    } else if(S.updated){ flushCloud(); }
+    cloud.state = 'on';
+  }catch(e){}
+  if(!SES) render();
+}
+
+/* ------------------------------------------------------------- SCHEDULER */
+function newState(){return {ef:2.5, iv:0, reps:0, due:0, lapses:0, seen:0};}
+function dayStart(ts){var d = new Date(ts); d.setHours(0,0,0,0); return d;}
+/* grade: 0 again, 1 hard, 2 good, 3 easy */
+function applyGrade(st, g, now){
+  var s = Object.assign({}, st);
+  s.seen = (s.seen || 0) + 1;
+  if(g === 0){
+    if(s.reps > 0) s.lapses = (s.lapses || 0) + 1;
+    s.reps = 0; s.iv = 0; s.ef = Math.max(1.3, s.ef - 0.2); s.due = now + MIN;
+    return s;
+  }
+  var iv;
+  if(s.reps === 0) iv = [0,1,2,4][g];
+  else if(s.reps === 1) iv = [0,2,4,7][g];
+  else iv = g === 1 ? s.iv * 1.2 : g === 2 ? s.iv * s.ef : s.iv * s.ef * 1.3;
+  iv = Math.max(1, Math.round(iv));
+  s.ef = Math.max(1.3, s.ef + (g === 1 ? -0.15 : g === 3 ? 0.1 : 0));
+  s.reps += 1; s.iv = iv;
+  var d = dayStart(now); d.setDate(d.getDate() + iv); s.due = d.getTime();
+  return s;
+}
+function fmtIv(st, g, now){
+  if(g === 0) return '1 min';
+  var d = applyGrade(st, g, now).iv;
+  return d < 14 ? d + ' d' : d < 60 ? Math.round(d/7) + ' wk' : Math.round(d/30) + ' mo';
+}
+function stats(){
+  var now = Date.now(), r = {due:0, fresh:0, learned:0, total:CARDS.length};
+  CARDS.forEach(function(c){
+    var s = S.prog[c.id];
+    if(!s){ r.fresh++; return; }
+    if(s.reps >= 3) r.learned++;
+    if(s.due <= now) r.due++;
+  });
+  return r;
+}
+
+/* ------------------------------------------------- ENDLESS SESSION */
+function pickFrom(list){
+  var other = list.filter(function(c){ return c.sec !== SES.lastSec; });
+  var pool = other.length ? other : list;
+  return pool[Math.floor(Math.random() * pool.length)].id;
+}
+function pickNext(){
+  var now = Date.now();
+  var r = SES.retry.findIndex(function(x){return x.at <= SES.count;});
+  if(r >= 0) return SES.retry.splice(r, 1)[0].id;
+  var ok = function(c){ return SES.recent.indexOf(c.id) < 0 && !SES.retry.some(function(x){return x.id === c.id;}); };
+  var due = CARDS.filter(function(c){return ok(c) && S.prog[c.id] && S.prog[c.id].due <= now;});
+  if(due.length) return pickFrom(due);
+  var fresh = CARDS.filter(function(c){return ok(c) && !S.prog[c.id];});
+  if(fresh.length) return pickFrom(fresh);
+  var rest = CARDS.filter(ok).sort(function(a,b){return S.prog[a.id].due - S.prog[b.id].due;}).slice(0, 10);
+  if(rest.length) return pickFrom(rest);
+  if(SES.retry.length) return SES.retry.shift().id;
+  return pickFrom(CARDS);
+}
+function makeOrder(c){
+  var n = c.opts.length, idx = [], i;
+  for(i = 0; i < n; i++) idx.push(i);
+  if(c.kind === 'err') return idx;
+  var tail = /^NO CAMBIAR/.test(c.opts[n - 1]) ? 1 : 0;
+  var prev = S.prog[c.id] && S.prog[c.id].ord, perm;
+  for(var t = 0; t < 30; t++){
+    perm = shuffle(idx.slice(0, n - tail)).concat(idx.slice(n - tail));
+    if(!prev || perm.join() !== prev.join()) break;
+  }
+  return perm;
+}
+function shuffle(a){a = a.slice(); for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a;}
+function chooseFormat(c){
+  return c.opts ? 'mc' : 'recall';
+}
+function startSession(){
+  SES = {count:0, correct:0, recent:[], retry:[], cur:null, phase:'answer', picked:null, fmt:'mc', wrong:false};
+  LAST = null; confirmReset = false; nextCard();
+}
+function nextCard(){
+  SES.cur = BYID[pickNext()]; SES.lastSec = SES.cur.sec; SES.phase = 'answer'; SES.picked = null; SES.wrong = false; SES.fmt = chooseFormat(SES.cur); SES.order = SES.cur.opts ? makeOrder(SES.cur) : null;
+  render(); window.scrollTo(0, 0);
+}
+function choose(i){
+  if(!SES || SES.phase !== 'answer' || SES.fmt !== 'mc') return;
+  SES.picked = i; SES.phase = 'grade'; SES.wrong = (SES.order[i] !== SES.cur.ans); render();
+}
+function reveal(){
+  if(!SES || SES.phase !== 'answer') return;
+  SES.phase = 'grade'; render();
+}
+function grade(g){
+  if(!SES || SES.phase !== 'grade') return;
+  var id = SES.cur.id;
+  S.prog[id] = applyGrade(S.prog[id] || newState(), g, Date.now());
+  if(SES.order) S.prog[id].ord = SES.order.slice();
+  SES.count++; if(g > 0) SES.correct++;
+  if(g === 0) SES.retry.push({id:id, at:SES.count + 3});
+  SES.recent.push(id); if(SES.recent.length > 3) SES.recent.shift();
+  save(); nextCard();
+}
+function advance(){ if(SES && SES.phase === 'grade') grade(SES.fmt === 'mc' && SES.wrong ? 0 : 2); }
+function endSession(){
+  if(SES && SES.count) LAST = {n:SES.count, correct:SES.correct};
+  SES = null; render(); window.scrollTo(0, 0);
+}
+
+/* ---------------------------------------------------------------- VIEWS */
+function passageHtml(pid){
+  var p = PASSAGES[pid];
+  var body = p.text.split('\n\n').map(function(par){
+    return '<p>' + mk(par.replace(/- - - -/g, '______')) + '</p>';
+  }).join('');
+  return '<details class="passage" open><summary>' + esc(p.title) + '</summary>' + body + '</details>';
+}
+function passageFocusHtml(pid, focus){
+  var p = PASSAGES[pid];
+  var body = p.text.split('\n\n').map(function(par){
+    return '<p>' + par.split(/(?=\(\d{1,2}\) )/).map(function(seg){
+      var m = seg.match(/^\((\d{1,2})\) /);
+      var html = mk(seg.replace(/- - - -/g, '______'));
+      return (m && focus && focus.indexOf(+m[1]) >= 0) ? '<mark class="sent">' + html + '</mark>' : html;
+    }).join('') + '</p>';
+  }).join('');
+  return '<details class="passage" open><summary>' + esc(p.title) + '</summary>' + body + '</details>';
+}
+function errSentence(c, o){
+  return '<p class="sent-err">' + c.parts.map(function(p){
+    if(p.i === undefined) return esc(p.t);
+    var cls = 'seg';
+    if(o.showAnswer && p.i === c.ans) cls += ' right';
+    else if(o.picked === p.i && o.picked !== c.ans) cls += ' wrong';
+    var dis = o.mode === 'pick' ? '' : ' aria-disabled="true" tabindex="-1"';
+    return '<button type="button" class="' + cls + '" data-act="choose" data-i="' + p.i + '"' + dis + '><span class="w">' + esc(p.t) + '</span><span class="lt">' + LET[p.i] + '</span></button>';
+  }).join('') + '</p>';
+}
+function optsHtml(c, o){
+  return '<div class="opts">' + SES.order.map(function(oi, i){
+    var cls = 'opt';
+    if(o.showAnswer){
+      if(oi === c.ans) cls += ' right';
+      else if(o.picked === i) cls += ' wrong';
+      else cls += ' dim';
+    }
+    var dis = o.mode === 'pick' ? '' : ' aria-disabled="true" tabindex="-1"';
+    return '<button type="button" class="' + cls + '" data-act="choose" data-i="' + i + '"' + dis + '><span class="L">' + LET[i] + '</span><span class="tx">' + mk(c.opts[oi]) + '</span></button>';
+  }).join('') + '</div>';
+}
+function answerLine(c){ return c.opts ? '(' + LET[SES.order.indexOf(c.ans)] + ') ' + c.opts[c.ans] : c.answer; }
+function whyHtml(c){
+  return '<p>' + esc(c.why) + '</p>' + (c.note ? '<p class="note">' + esc(c.note) + '</p>' : '');
+}
+
+function sessionHtml(){
+  var c = SES.cur, st = S.prog[c.id] || newState(), now = Date.now(), graded = SES.phase === 'grade';
+  var pct = SES.count ? Math.round(100 * SES.correct / SES.count) : 0;
+  var h = '<div class="sbar"><span class="n">' + SES.count + ' respondidas' + (SES.count ? ' · ' + pct + '% correctas' : '') + '</span><button type="button" class="btn small" data-act="end">Terminar</button></div>';
+  h += '<article class="card"><div class="meta"><span class="tag">' + esc(c.label) + '</span><span class="tag fmt">' + (SES.fmt === 'mc' ? 'Elegir' : 'Recordar') + '</span></div>';
+  if(c.passage) h += passageFocusHtml(c.passage, c.focus);
+  if(c.kind === 'err'){
+    h += '<p class="hint">' + (SES.fmt === 'mc' ? 'Toca la parte subrayada que tiene el error, o NO HAY ERROR.' : 'Encuentra el error (o NO HAY ERROR) y luego revela la respuesta.') + '</p>';
+    h += errSentence(c, {mode:(SES.fmt === 'mc' && !graded) ? 'pick' : 'static', picked:SES.picked, showAnswer:graded});
+  } else {
+    if(c.ctx) h += '<p class="ctx">' + mk(c.ctx) + '</p>';
+    if(c.stem) h += '<p class="stem">' + mk(c.stem) + '</p>';
+    if(c.hint) h += '<p class="hint">' + esc(c.hint) + '</p>';
+    if(c.opts){
+      if(SES.fmt === 'mc') h += optsHtml(c, {mode:graded ? 'show' : 'pick', picked:SES.picked, showAnswer:graded});
+      else if(graded) h += optsHtml(c, {mode:'show', showAnswer:true});
+    }
+  }
+  if(!graded && SES.fmt === 'recall'){
+    h += '<div class="row" style="margin-top:14px"><button type="button" class="btn primary" data-act="reveal">Mostrar respuesta</button></div>';
+  }
+  if(graded){
+    var ok = !SES.wrong;
+    h += '<div class="fb">';
+    if(SES.fmt === 'mc') h += '<p class="v ' + (ok ? 'ok' : 'no') + '">' + (ok ? 'Correcto.' : 'Incorrecto. La respuesta es ' + esc(LET[SES.order.indexOf(c.ans)]) + '.') + '</p>';
+    else h += '<p class="v">Respuesta: ' + esc(answerLine(c)) + '</p>';
+    h += whyHtml(c) + '</div>';
+  }
+  return h + '</article>';
+}
+
+function homeHtml(){
+  var st = stats(), h = '';
+  if(LAST){
+    var pc = Math.round(100 * LAST.correct / LAST.n);
+    h += '<section class="card done"><h2>Repaso terminado</h2><div class="stat"><div><b>' + LAST.n + '</b><span>tarjetas respondidas</span></div><div><b>' + pc + '%</b><span>correctas</span></div></div></section>';
+  }
+  h += '<div class="tiles"><div class="tile"><b>' + st.due + '</b><span>pendientes</span></div><div class="tile"><b>' + st.fresh + '</b><span>sin empezar</span></div><div class="tile"><b>' + st.learned + '<small style="font-size:.9rem;color:var(--muted)"> / ' + st.total + '</small></b><span>aprendidas</span></div></div>';
+  h += '<section class="card"><h2>Repaso sin límite</h2><p class="sub">Las tarjetas siguen saliendo hasta que pulses Terminar: primero las pendientes, luego las nuevas y después las que toquen antes. Una respuesta incorrecta vuelve unas tarjetas después; una correcta vuelve tras un intervalo más largo.</p>';
+  h += '<div class="row" style="margin-top:14px"><button type="button" class="btn primary" data-act="start">Empezar</button></div></section>';
+  h += '<section class="card"><h2>Reiniciar progreso</h2><p class="sub">Borra todas las fechas de repaso para que las ' + st.total + ' tarjetas empiecen de cero.</p><div class="row" style="margin-top:12px">';
+  if(confirmReset) h += '<span class="sub">¿Borrar todo el historial?</span><button type="button" class="btn small" data-act="reset-yes" style="border-color:var(--bad);color:var(--bad)">Sí, borrar</button><button type="button" class="btn small" data-act="reset-no">Conservarlo</button>';
+  else h += '<button type="button" class="btn small" data-act="reset">Reiniciar progreso</button>';
+  h += '</div><p class="status">' + (cloud.state === 'on' ? 'El progreso se guarda en tu cuenta y te sigue en todos tus dispositivos.' : 'El progreso se guarda en este dispositivo.') + '</p></section>';
+  return h;
+}
+function render(){
+  document.getElementById('app').innerHTML = SES ? sessionHtml() : homeHtml();
+}
+
+/* --------------------------------------------------------------- EVENTS */
+document.addEventListener('click', function(e){
+  var t = e.target.closest('[data-act]');
+  if(SES && SES.phase === 'grade' && (!t || t.dataset.act === 'choose') && !e.target.closest('.passage')){ advance(); return; }
+  if(!t || t.disabled) return;
+  var a = t.dataset.act;
+  if(a === 'start') startSession();
+  else if(a === 'choose') choose(+t.dataset.i);
+  else if(a === 'reveal') reveal();
+  else if(a === 'end') endSession();
+  else if(a === 'theme') toggleTheme();
+  else if(a === 'reset'){ confirmReset = true; render(); }
+  else if(a === 'reset-no'){ confirmReset = false; render(); }
+  else if(a === 'reset-yes'){ S.prog = {}; confirmReset = false; LAST = null; save(); render(); }
+});
+document.addEventListener('keydown', function(e){
+  if(!SES || e.metaKey || e.ctrlKey || e.altKey) return;
+  var tg = e.target;
+  if(tg && (tg.tagName === 'INPUT' || tg.tagName === 'SELECT' || tg.tagName === 'TEXTAREA')) return;
+  var k = e.key.toLowerCase();
+  if(SES.phase === 'answer'){
+    if(SES.fmt === 'mc'){
+      var i = 'abcde'.indexOf(k); if(i < 0 && /^[1-5]$/.test(k) && SES.cur.kind !== 'err') i = +k - 1;
+      if(i >= 0 && i < SES.cur.opts.length){ e.preventDefault(); choose(i); }
+    } else if(k === ' ' || k === 'enter'){ e.preventDefault(); reveal(); }
+  } else if(k.length === 1 || k === 'enter' || k === 'arrowright'){ e.preventDefault(); advance(); }
+});
+
+function isDark(){
+  var t = document.documentElement.getAttribute('data-theme');
+  return t ? t === 'dark' : !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+}
+function themeLabel(){ var b = document.getElementById('theme'); if(b) b.textContent = isDark() ? 'Modo claro' : 'Modo oscuro'; }
+function toggleTheme(){
+  var next = isDark() ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  try{ localStorage.setItem('spanishDrill.theme', next); }catch(e){}
+  themeLabel();
+}
+try{ var th = localStorage.getItem('spanishDrill.theme'); if(th === 'light' || th === 'dark') document.documentElement.setAttribute('data-theme', th); }catch(e){}
+themeLabel();
+loadLocal();
+render();
+initCloud();
+</script>
+</body>
+</html>
